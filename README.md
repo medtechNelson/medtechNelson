@@ -10,7 +10,7 @@ Started with medical devices, CT, and MRI systems, moving into healthcare SamD. 
 
 ### Focus Areas
 
-* **Medical Engineering & Clinical Systems:** Hospital CT/MRI devices, SaaS, PACS, HL7/FHIR integration, and quality systems, now translating physiological modeling, baseline recovery frameworks, and clinical workflows into reliable, verifiable medical technologies.
+* **Medical Engineering & Clinical Systems:** Hospital CT/MRI medical devices, SaaS, and quality systems, now translating physiological modeling, baseline recovery frameworks, and clinical workflows into reliable medical technologies.
 * **AI/ML Product Management:** Leading end-to-end product strategy, validation, and deployment for clinical decision-support and healthcare AI applications.
 * **Independent Research:** Formal mathematical modeling, state-recovery theory, and reproducible scientific software.
 
