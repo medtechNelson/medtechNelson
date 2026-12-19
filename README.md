@@ -21,11 +21,11 @@
 
 My active research repositories and clinical engineering software are maintained under the **[`Cybvar`](https://github.com)** organization:
 
-* **[`RSR`](https://github.com)** — Reference-State Recovery (RSR) core mathematical framework, theoretical foundations, and formal verification manuscripts.
-* **[`RSR-Clinical-Baseline-Recovery`](https://github.com)** — Clinical baseline recovery modeling, applied physiological validation, and translational clinical workflows.
-* **[`ARVIV`](https://github.com)** — Automated clinical and research validation architecture.
-* **[`Krisps`](https://github.com)** — Clinical signal processing and analytical tooling.
-* **[`Cybref`](https://github.com)** — Reference management and scientific documentation infrastructure.
+* **[`RSR`](https://github.com):** Reference-State Recovery (RSR) core mathematical framework, theoretical foundations, and formal verification manuscripts.
+* **[`RSR-Clinical-Baseline-Recovery`](https://github.com):** Clinical baseline recovery modeling, applied physiological validation, and translational clinical workflows.
+* **[`ARVIV`](https://github.com):** Automated clinical and research validation architecture.
+* **[`Krisps`](https://github.com):** Clinical signal processing and analytical tooling.
+* **[`Cybref`](https://github.com):** Reference management and scientific documentation infrastructure.
 
 ---
 
