@@ -2,7 +2,7 @@
 
 **Medical Engineer · AI/ML Product Manager · Independent Researcher**
 
-<a href="https://medtechnelson.vercel.app"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/portfolio.svg" alt="Portfolio" width="28" height="28"></a> <a href="https://orcid.org/0009-0001-3981-1308"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/orcid.svg" alt="ORCID" width="28" height="28"></a> <a href="https://www.linkedin.com/in/medtechnelson"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/linkedin.svg" alt="LinkedIn" width="28" height="28"></a> <a href="https://github.com/Cybvar"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/cybvar.svg" alt="Organization" width="28" height="28"></a>
+<a href="https://medtechnelson.vercel.app"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/portfolio.svg" alt="Portfolio" width="44" height="44"></a>&nbsp;&nbsp;<a href="https://orcid.org/0009-0001-3981-1308"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/orcid.svg" alt="ORCID" width="44" height="44"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/medtechnelson"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/linkedin.svg" alt="LinkedIn" width="44" height="44"></a>&nbsp;&nbsp;<a href="https://github.com/Cybvar"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/cybvar.svg" alt="Organization" width="44" height="44"></a>
 
 
 ---
