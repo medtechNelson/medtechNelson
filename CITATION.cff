@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "medtechNelson"
+message: "If you use this software or research framework, please cite it using these metadata."
+type: software
+authors:
+  - alias: "medtechNelson"
+    name-particle: "Nelson"
+    orcid: "https://orcid.org"
+    website: "https://vercel.app"
+repository-code: "https://github.com/medtechNelson/medtechNelson"
+url: "https://vercel.app"
+keywords:
+  - medical-engineering
+  - clinical-systems
+  - ai-ml
+  - independent-research
