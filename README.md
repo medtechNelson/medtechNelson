@@ -2,7 +2,7 @@
 
 **Medical Engineer · AI/ML Product Manager · Independent Researcher**
 
-Started with medical devices, CT, and MRI systems, moving into healthcare SamD. Now leading medical AI products, global health tech, and state-recovery research.
+Started with medical devices, CT, and MRI systems, moving into healthcare SaMD. Now leading medical AI products, global health tech, and state-recovery research.
 
 <a href="https://medtechnelson.vercel.app"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/portfolio.svg?v=6" alt="Portfolio" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://orcid.org/0009-0001-3981-1308"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/orcid.svg?v=6" alt="ORCID" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://zenodo.org/search?q=medtechNelson"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/zenodo.svg?v=6" alt="Zenodo" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/medtechnelson"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/linkedin.svg?v=6" alt="LinkedIn" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://x.com/medtechNelson"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/twitter.svg?v=6" alt="X" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://github.com/Cybvar"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/cybvar.svg?v=6" alt="Organization" width="32" height="32"></a>
 
@@ -18,11 +18,11 @@ Started with medical devices, CT, and MRI systems, moving into healthcare SamD. 
 
 ### Research & Systems ([`Cybvar`](https://github.com/Cybvar))
 
-* **[`RSR`](https://github.com/Cybvar/RSR):** Reference-State Recovery mathematical framework and formal verification manuscripts.
-* **[`RSR-Clinical-Baseline-Recovery`](https://github.com/Cybvar/RSR-Clinical-Baseline-Recovery):** Clinical baseline recovery modeling and physiological validation.
-* **[`ARVIV`](https://github.com/Cybvar/ARVIV):** Automated clinical and research validation architecture.
-* **[`Krisps`](https://github.com/Cybvar/Krisps):** Clinical signal processing and analytical tooling.
-* **[`Cybref`](https://github.com/Cybvar/Cybref):** Reference management and scientific documentation infrastructure.
+* **[`RSR`](https://github.com/Cybvar/RSR):** Mathematical foundation of Reference-State Recovery (RSR) and theoretical manuscripts for identifying altered dynamical systems.
+* **[`RSR-Clinical-Baseline-Recovery`](https://github.com/Cybvar/RSR-Clinical-Baseline-Recovery):** Practical implementation of RSR frameworks for recovering unobserved, disease-free baselines in patient physiology.
+* **[`ARVIV`](https://github.com/Cybvar/ARVIV):** RSR-based evaluation framework for detecting and quantifying equipment drift and degradation in medical imaging and therapy hardware.
+* **[`Krisps`](https://github.com/Cybvar/Krisps):** Statistical tool for evaluating capability changes in models using set-valued reference states and anchor-based verification.
+* **[`Cybref`](https://github.com/Cybvar/Cybref):** Research notes and documentation on applying RSR to cyber-physical security, specifically for compromised control systems and host monitoring.
 
 ---
 
