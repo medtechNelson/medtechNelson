@@ -1,6 +1,6 @@
 # Hi, I'm Nelson (`@medtechNelson`) 👋
 
-**Medical Technology Researcher & Software Developer**
+**Medical Engineer · AI/ML Product Manager · Independent Researcher**
 
 [![Website](https://shields.io)](https://vercel.app)
 [![ORCID](https://shields.io)](https://orcid.org)
@@ -9,9 +9,17 @@
 
 ---
 
-### 🔬 Research & Featured Systems (`Cybvar`)
+### Focus Areas
 
-My active research repositories and clinical software tools are maintained under the **[`Cybvar`](https://github.com)** organization:
+* **Medical Engineering & Clinical Systems:** Translating physiological modeling, baseline recovery frameworks, and clinical workflows into reliable, verifiable medical technologies.
+* **AI/ML Product Management:** Leading end-to-end product strategy, validation, and deployment for clinical decision-support and healthcare AI applications.
+* **Independent Research:** Formal mathematical modeling, state-recovery theory, and reproducible scientific software.
+
+---
+
+### Research & Featured Systems (`Cybvar`)
+
+My active research repositories and clinical engineering software are maintained under the **[`Cybvar`](https://github.com)** organization:
 
 * **[`RSR`](https://github.com)** & **[`RSR-Clinical-Baseline-Recovery`](https://github.com)** — Reference-State Recovery (RSR) mathematical framework, clinical baseline recovery modeling, and formal verification manuscripts.
 * **[`ARVIV`](https://github.com)** — Automated clinical and research validation architecture.
@@ -20,7 +28,7 @@ My active research repositories and clinical software tools are maintained under
 
 ---
 
-### 🌐 Connect & Cite
+### Connect & Cite
 
 * **Portfolio & Publications:** [medtechnelson.vercel.app](https://vercel.app)
 * **ORCID iD:** [0009-0001-3981-1308](https://orcid.org)
