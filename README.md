@@ -2,7 +2,7 @@
 
 **Medical Engineer · AI/ML Product Manager · Independent Researcher**
 
-<a href="https://medtechnelson.vercel.app"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/portfolio.svg?v=3" alt="Portfolio" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://orcid.org/0009-0001-3981-1308"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/orcid.svg?v=3" alt="ORCID" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/medtechnelson"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/linkedin.svg?v=3" alt="LinkedIn" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://github.com/Cybvar"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/cybvar.svg?v=3" alt="Organization" width="32" height="32"></a>
+<a href="https://medtechnelson.vercel.app"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/portfolio.svg?v=4" alt="Portfolio" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://orcid.org/0009-0001-3981-1308"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/orcid.svg?v=4" alt="ORCID" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://zenodo.org/search?q=medtechNelson"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/zenodo.svg?v=4" alt="Zenodo" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/medtechnelson"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/linkedin.svg?v=4" alt="LinkedIn" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://x.com/medtechNelson"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/twitter.svg?v=4" alt="X" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://github.com/Cybvar"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/cybvar.svg?v=4" alt="Organization" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://orcid.org/0009-0001-3981-1308"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/orcid.svg?v=3" alt="ORCID" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/medtechnelson"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/linkedin.svg?v=3" alt="LinkedIn" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://github.com/Cybvar"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/cybvar.svg?v=3" alt="Organization" width="32" height="32"></a>
 
 
 ---
@@ -31,4 +31,6 @@ My active research repositories and clinical engineering software are maintained
 
 * **Portfolio & Publications:** [medtechnelson.vercel.app](https://vercel.app)
 * **ORCID iD:** [0009-0001-3981-1308](https://orcid.org)
+* **Zenodo:** [zenodo.org/search?q=medtechNelson](https://zenodo.org)
 * **LinkedIn:** [linkedin.com](https://linkedin.com)
+* **X (Twitter):** [x.com](https://x.com)
