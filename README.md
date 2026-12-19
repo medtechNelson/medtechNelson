@@ -2,10 +2,10 @@
 
 **Medical Engineer · AI/ML Product Manager · Independent Researcher**
 
-[![Portfolio](https://shields.io)](https://vercel.app)
-[![ORCID](https://shields.io)](https://orcid.org)
-[![LinkedIn](https://shields.io)](https://linkedin.com)
-[![Organization](https://shields.io)](https://github.com)
+[![Portfolio](assets/portfolio.svg)](https://vercel.app)
+[![ORCID](assets/orcid.svg)](https://orcid.org)
+[![LinkedIn](assets/linkedin.svg)](https://linkedin.com)
+[![Organization](assets/cybvar.svg)](https://github.com)
 
 ---
 

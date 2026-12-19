@@ -1,0 +1,9 @@
+<svg xmlns="http://w3.org" width="180" height="22" role="img">
+  <rect width="62" height="22" rx="3" fill="#334155"/>
+  <rect x="62" width="118" height="22" rx="3" fill="#0A66C2"/>
+  <rect x="62" width="4" height="22" fill="#0A66C2"/>
+  <g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" font-weight="600">
+    <text x="31.0" y="15">LinkedIn</text>
+    <text x="121.0" y="15">in/medtechnelson</text>
+  </g>
+</svg>
