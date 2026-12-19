@@ -10,9 +10,9 @@ Started with medical devices, CT, and MRI systems, moving into EMR, PACS, and he
 
 ### Focus Areas
 
-* **Medical Engineering:** Hospital CT/MRI devices, PACS, HL7/FHIR integration, and ISO 13485/14971 quality systems.
-* **AI/ML Product Leadership:** End-to-end digital health and clinical decision-support products scaled across 500+ sites.
-* **Independent Research:** Formal mathematical modeling, state-recovery theory, and reproducible clinical software.
+* **Medical Engineering & Clinical Systems:** Hospital CT/MRI devices, SaaS, PACS, HL7/FHIR integration, and quality systems, now translating physiological modeling, baseline recovery frameworks, and clinical workflows into reliable, verifiable medical technologies.
+* **AI/ML Product Management:** Leading end-to-end product strategy, validation, and deployment for clinical decision-support and healthcare AI applications.
+* **Independent Research:** Formal mathematical modeling, state-recovery theory, and reproducible scientific software.
 
 ---
 
