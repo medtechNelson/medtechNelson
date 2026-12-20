@@ -12,7 +12,7 @@ Started with medical devices, CT, and MRI systems, moving into healthcare SaMD a
 
 * **Medical Engineering & Clinical Systems:** Researching new physiological modeling, baseline recovery frameworks into new medical technologies.
 * **AI/ML Product Management:** Leading end-to-end product strategy, validation, and deployment for clinical decision-support and healthcare AI applications.
-* **Independent Research:** Formal mathematical modeling, state-recovery theory, and reproducible scientific software.
+* **Independent Research:** Formal mathematical modeling, Reference-state-recovery theory, and reproducible scientific software.
 
 ---
 
