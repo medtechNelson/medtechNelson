@@ -22,7 +22,8 @@ Started with medical devices, CT, and MRI systems, moving into healthcare SaMD a
 
 <img src="assets/stack-card.svg" alt="Languages, Agentic AI and Repository Breakdown" width="100%">
 
-- **Agentic AI & Workflows:** Multi-agent orchestration · Tool-use execution · Clinical & regulatory verification workflows
+- **Core Languages:** Python · TypeScript · JavaScript · SQL · Shell · LaTeX
+- **Runtimes & Systems:** Node.js · Agentic AI & Workflows (multi-agent orchestration, tool-use execution & clinical verification)
 
 ---
 
