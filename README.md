@@ -9,6 +9,8 @@ Started with medical devices, CT, and MRI systems, moving into healthcare SaMD a
 
 ---
 
+---
+
 ### Focus Areas
 - **Medical Engineering & Clinical Systems:** Researching physiological modeling and baseline recovery frameworks for medical technologies.
 - **AI/ML Product Management:** Leading end-to-end product strategy, clinical validation, and deployment for clinical decision-support and healthcare AI applications.
