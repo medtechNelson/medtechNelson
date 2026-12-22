@@ -17,18 +17,9 @@ Started with medical devices, CT, and MRI systems, moving into healthcare SaMD a
 
 ### Languages, Agentic AI & Repo Breakdown
 
-![Python](https://shields.io) ![TypeScript](https://shields.io) ![Node.js](https://shields.io) ![Java](https://shields.io) ![LaTeX](https://shields.io) ![Agentic AI](https://shields.io)
+<img src="assets/stack-card.svg" alt="Languages, Agentic AI and Repository Breakdown" width="100%">
 
-- **Agentic AI & Workflows:** Multi-agent orchestration · Tool-use pipelines · Clinical & regulatory verification workflows
-- **Languages & Core Stack:** Python · TypeScript · Node.js · Java · LaTeX · Shell
-
-```text
-Python        ███████░░░░░░░░░░░░░  34.5%
-TypeScript    █████░░░░░░░░░░░░░░░  24.1%
-Node.js       ███░░░░░░░░░░░░░░░░░  17.2%
-Java          ███░░░░░░░░░░░░░░░░░  13.8%
-TeX           ██░░░░░░░░░░░░░░░░░░  10.3%
-```
+- **Agentic AI & Workflows:** Multi-agent orchestration · Tool-use execution · Clinical & regulatory verification workflows
 
 ---
 
