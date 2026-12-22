@@ -7,8 +7,8 @@
 
 Started with medical devices, CT, and MRI systems, moving into healthcare SaMD and Pharma tech. Now leading medical AI products, global health tech, and state-recovery research.
 
-<a href="https://vercel.app"><img src="assets/portfolio.svg" alt="Portfolio" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://orcid.org"><img src="assets/orcid.svg" alt="ORCID" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://zenodo.org"><img src="assets/zenodo.svg" alt="Zenodo" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://linkedin.com"><img src="assets/linkedin.svg" alt="LinkedIn" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://x.com"><img src="assets/twitter.svg" alt="X" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://github.com"><img src="assets/cybvar.svg" alt="Kripset" width="32" height="32"></a>
 
+<a href="https://medtechnelson.vercel.app"><img src="assets/portfolio.svg" alt="Portfolio" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://orcid.org/0009-0001-3981-1308"><img src="assets/orcid.svg" alt="ORCID" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://zenodo.org/medtechnelson"><img src="assets/zenodo.svg" alt="Zenodo" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://linkedin.com/in/medtechnelson"><img src="assets/linkedin.svg" alt="LinkedIn" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://x.com/medtechnelson"><img src="assets/twitter.svg" alt="X" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://github.com/medtechnelson"><img src="assets/cybvar.svg" alt="Kripset" width="32" height="32"></a>
 ---
 
 ### Focus Areas
