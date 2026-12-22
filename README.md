@@ -32,5 +32,11 @@ Started with medical devices, CT, and MRI systems, moving into healthcare SaMD a
 
 ---
 
+### Featured Public Repositories
+
+- **[Portfolio Website](https://github.com)** ([medtechnelson.vercel.app](https://vercel.app)): Personal portfolio, clinical product case studies, and engineering notes built with TypeScript, React, and TanStack Start.
+
+---
+
 ### Connect & Cite
 Portfolio: [medtechnelson.vercel.app](https://medtechnelson.vercel.app) · ORCID: [0009-0001-3981-1308](https://orcid.org/0009-0001-3981-1308) · Zenodo: [Publications](https://zenodo.org) · LinkedIn: [in/medtechnelson](https://linkedin.com) · X: [@medtechNelson](https://x.com)
