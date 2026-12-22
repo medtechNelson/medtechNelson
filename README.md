@@ -15,6 +15,23 @@ Started with medical devices, CT, and MRI systems, moving into healthcare SaMD a
 
 ---
 
+### Languages, Agentic AI & Repo Breakdown
+
+![Python](https://shields.io) ![TypeScript](https://shields.io) ![Node.js](https://shields.io) ![Java](https://shields.io) ![LaTeX](https://shields.io) ![Agentic AI](https://shields.io)
+
+- **Agentic AI & Workflows:** Multi-agent orchestration · Tool-use pipelines · Clinical & regulatory verification workflows
+- **Languages & Core Stack:** Python · TypeScript · Node.js · Java · LaTeX · Shell
+
+```text
+Python        ███████░░░░░░░░░░░░░  34.5%
+TypeScript    █████░░░░░░░░░░░░░░░  24.1%
+Node.js       ███░░░░░░░░░░░░░░░░░  17.2%
+Java          ███░░░░░░░░░░░░░░░░░  13.8%
+TeX           ██░░░░░░░░░░░░░░░░░░  10.3%
+```
+
+---
+
 ### Research & Systems ([Kripset](https://github.com/Kripset))
 - **[RSR](https://github.com):** Mathematical foundation of Reference-State Recovery (RSR) and theoretical manuscripts for identifying altered dynamical systems.
 - **[RSR-Clinical-Baseline-Recovery](https://github.com):** Practical implementation of RSR frameworks for recovering unobserved, disease-free baselines in patient physiology.
