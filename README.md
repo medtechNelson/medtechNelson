@@ -1,8 +1,9 @@
 # Hi, I'm Nelson Igbiriki (`@medtechNelson`) 👋
 
+<img align="right" src="https://komarev.com/ghpvc/?username=medtechNelson&label=Views&color=3178C6&style=flat-square" alt="Profile Views" height="20">
+
 **Medical Engineer · AI/ML Product Manager · Independent Researcher**
 
-<img src="https://komarev.com" alt="Profile Views">
 
 Started with medical devices, CT, and MRI systems, moving into healthcare SaMD and Pharma tech. Now leading medical AI products, global health tech, and state-recovery research.
 
