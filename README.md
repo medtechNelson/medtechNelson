@@ -1,13 +1,10 @@
-### Hi, I'm Nelson Igbiriki (@medtechNelson) 👋
+# Hi, I'm Nelson Igbiriki (`@medtechNelson`) 👋
+
 **Medical Engineer · AI/ML Product Manager · Independent Researcher**
 
 Started with medical devices, CT, and MRI systems, moving into healthcare SaMD and Pharma tech. Now leading medical AI products, global health tech, and state-recovery research.
 
-[Portfolio](https://medtechnelson.vercel.app) · [ORCID](https://orcid.org/0009-0001-3981-1308) · [Zenodo](https://zenodo.org) · [LinkedIn](https://linkedin.com) · [X](https://x.com) · [Organization](https://github.com)
-
----
-
----
+<a href="https://medtechnelson.vercel.app"><img src="https://githubusercontent.com/portfolio.svg" alt="Portfolio" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://orcid.org/0009-0001-3981-1308"><img src="https://githubusercontent.com/orcid.svg" alt="ORCID" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://zenodo.org"><img src="https://githubusercontent.com/zenodo.svg" alt="Zenodo" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://linkedin.com"><img src="https://githubusercontent.com/linkedin.svg" alt="LinkedIn" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://x.com"><img src="https://githubusercontent.com/twitter.svg" alt="X" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://github.com"><img src="https://githubusercontent.com/cybvar.svg" alt="Kripset" width="32" height="32"></a>
 
 ---
 
