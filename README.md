@@ -1,9 +1,12 @@
-### Hi, I'm Nelson Igbiriki (@medtechNelson) 👋
+# Hi, I'm Nelson Igbiriki (`@medtechNelson`) 👋
+
 **Medical Engineer · AI/ML Product Manager · Independent Researcher**
 
 Started with medical devices, CT, and MRI systems, moving into healthcare SaMD and Pharma tech. Now leading medical AI products, global health tech, and state-recovery research.
 
-[Portfolio](https://medtechnelson.vercel.app) · [ORCID](https://orcid.org/0009-0001-3981-1308) · [Zenodo](https://zenodo.org) · [LinkedIn](https://linkedin.com) · [X](https://x.com) · [Organization](https://github.com)
+<a href="https://medtechnelson.vercel.app"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/portfolio.svg?v=6" alt="Portfolio" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://orcid.org/0009-0001-3981-1308"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/orcid.svg?v=6" alt="ORCID" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://zenodo.org/search?q=medtechNelson"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/zenodo.svg?v=6" alt="Zenodo" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/medtechnelson"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/linkedin.svg?v=6" alt="LinkedIn" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://x.com/medtechNelson"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/twitter.svg?v=6" alt="X" width="32" height="32"></a>&nbsp;&nbsp;<a href="https://github.com/Cybvar"><img src="https://github.com/medtechNelson/medtechNelson/raw/main/assets/cybvar.svg?v=6" alt="Organization" width="32" height="32"></a>
+
+---
 
 ---
 
