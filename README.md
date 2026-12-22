@@ -16,7 +16,7 @@ Started with medical devices, CT, and MRI systems, moving into healthcare SaMD a
 
 ---
 
-### Research & Systems ([`Cybvar`](https://github.com/Cybvar))
+### Research & Systems ([`Kripset`](https://github.com/Kripset))
 
 * **[`RSR`](https://github.com/Cybvar/RSR):** Mathematical foundation of Reference-State Recovery (RSR) and theoretical manuscripts for identifying altered dynamical systems.
 * **[`RSR-Clinical-Baseline-Recovery`](https://github.com/Cybvar/RSR-Clinical-Baseline-Recovery):** Practical implementation of RSR frameworks for recovering unobserved, disease-free baselines in patient physiology.
