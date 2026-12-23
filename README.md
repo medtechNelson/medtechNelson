@@ -1,6 +1,10 @@
 # Hi, I'm Nelson Igbiriki (`@medtechNelson`) 👋
 
-<img align="right" src="https://komarev.com/ghpvc/?username=medtechNelson&label=Views&color=3178C6&style=flat-square" alt="Profile Views" height="20">
+<p align="right">
+  <img src="assets/repos-badge.svg" alt="Total Repositories" height="20">&nbsp;
+  <img src="https://komarev.com/ghpvc/?username=medtechNelson&label=Views&color=3178C6&style=flat-square" alt="Profile Views" height="20">
+</p>
+
 
 **Medical Engineer · AI/ML Product Manager · Independent Researcher**
 
