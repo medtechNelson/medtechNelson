@@ -1,7 +1,7 @@
 # Hi, I'm Nelson Igbiriki (`@medtechNelson`) 👋
 
 <p align="right">
-  <img src="assets/repos-badge.svg?v=1798123514" alt="Total Repositories" height="20">&nbsp;
+  <img src="assets/repos-badge.svg?v=1798123632" alt="Total Repositories" height="20">&nbsp;
   <img src="https://komarev.com/ghpvc/?username=medtechNelson&label=Views&color=3178C6&style=flat-square" alt="Profile Views" height="20">
 </p>
 
@@ -25,7 +25,7 @@ Started with medical devices, CT, and MRI systems, moving into healthcare SaMD a
 
 ### Languages, Agentic AI & Repo Breakdown
 
-<img src="assets/stack-card.svg?v=1798123514" alt="Languages, Agentic AI and Repository Breakdown" width="82%">
+<img src="assets/stack-card.svg?v=1798123632" alt="Languages, Agentic AI and Repository Breakdown" width="82%">
 
 - **Core Languages:** Python · TypeScript · JavaScript · SQL · Shell · LaTeX
 - **Runtimes & Systems:** Node.js · Agentic AI & Workflows (multi-agent orchestration, tool-use execution & clinical verification)
