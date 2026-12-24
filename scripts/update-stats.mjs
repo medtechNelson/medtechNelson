@@ -4,17 +4,15 @@ import path from "node:path";
 
 const ns = "http://www.w3.org/2000/svg";
 
-// 1. Collect all active (unarchived) public + private repos across medtechNelson and Kripset
+// 1. Collect all 13 public + private repos across personal account and organizations
 const repoSet = new Set();
-for (const cmd of [
-  'gh repo list medtechNelson --source --no-archived --limit 500 --json nameWithOwner -q ".[].nameWithOwner"',
-  'gh repo list Kripset --no-archived --limit 500 --json nameWithOwner -q ".[].nameWithOwner"'
-]) {
-  try {
-    const out = execSync(cmd, { encoding: "utf8" }).trim();
-    for (const r of out.split("\n")) if (r.trim()) repoSet.add(r.trim());
-  } catch {}
-}
+try {
+  const out = execSync(
+    'gh api --paginate "/user/repos?per_page=100&affiliation=owner,collaborator,organization_member" --jq ".[].full_name"',
+    { encoding: "utf8" }
+  ).trim();
+  for (const r of out.split("\n")) if (r.trim()) repoSet.add(r.trim());
+} catch {}
 
 const repoList = [...repoSet];
 const totalRepos = repoList.length;
