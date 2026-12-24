@@ -47,30 +47,30 @@
       <stop offset="100%" stop-color="#5FA8FF"/>
     </linearGradient>
     <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#3776AB"/>
-      <stop offset="100%" stop-color="#FFD43B"/>
-    </linearGradient>
-    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#0F766E"/>
       <stop offset="100%" stop-color="#2DD4BF"/>
     </linearGradient>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3776AB"/>
+      <stop offset="100%" stop-color="#FFD43B"/>
+    </linearGradient>
     <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#E34C26"/>
-      <stop offset="100%" stop-color="#F06529"/>
-    </linearGradient>
-    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#563D7C"/>
-      <stop offset="100%" stop-color="#9F7AEA"/>
-    </linearGradient>
-    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#15803D"/>
       <stop offset="100%" stop-color="#4ADE80"/>
+    </linearGradient>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#FACC15"/>
+    </linearGradient>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
   </defs>
   <rect x="1" y="1" width="778" height="363" rx="16" fill="url(#cardBg)" stroke="url(#borderGrad)" stroke-width="1.5"/>
   <text x="24" y="36" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="700">Languages, Agentic AI &amp; Repo Breakdown</text>
   <rect x="646" y="18" width="110" height="24" rx="12" fill="#312E81" stroke="#6366F1" stroke-width="1"/>
-  <text x="701" y="34" fill="#C7D2FE" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">12 REPOS SYNCED</text>
+  <text x="701" y="34" fill="#C7D2FE" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">8 REPOS SYNCED</text>
   <rect x="24" y="56" width="112" height="32" rx="8" fill="url(#pg0)"/>
   <text x="80" y="77" fill="#FFFFFF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle">Python</text>
   <rect x="148" y="56" width="138" height="32" rx="8" fill="url(#pg1)"/>
@@ -89,26 +89,26 @@
   <text x="274" y="119" fill="#FFFFFF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle">Agentic AI &amp; Workflows</text>
   <text x="24" y="172" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">TypeScript</text>
   <rect x="135" y="161" width="520" height="12" rx="6" fill="#1E293B"/>
-  <rect x="135" y="161" width="177" height="12" rx="6" fill="url(#bg0)"/>
-  <text x="752" y="172" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" text-anchor="end">34.0%</text>
-  <text x="24" y="204" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">Python</text>
+  <rect x="135" y="161" width="223" height="12" rx="6" fill="url(#bg0)"/>
+  <text x="752" y="172" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" text-anchor="end">43.0%</text>
+  <text x="24" y="204" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">LaTeX</text>
   <rect x="135" y="193" width="520" height="12" rx="6" fill="#1E293B"/>
-  <rect x="135" y="193" width="156" height="12" rx="6" fill="url(#bg1)"/>
-  <text x="752" y="204" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" text-anchor="end">30.0%</text>
-  <text x="24" y="236" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">LaTeX</text>
+  <rect x="135" y="193" width="164" height="12" rx="6" fill="url(#bg1)"/>
+  <text x="752" y="204" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" text-anchor="end">31.6%</text>
+  <text x="24" y="236" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">Python</text>
   <rect x="135" y="225" width="520" height="12" rx="6" fill="#1E293B"/>
-  <rect x="135" y="225" width="152" height="12" rx="6" fill="url(#bg2)"/>
-  <text x="752" y="236" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" text-anchor="end">29.2%</text>
-  <text x="24" y="268" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">HTML</text>
+  <rect x="135" y="225" width="128" height="12" rx="6" fill="url(#bg2)"/>
+  <text x="752" y="236" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" text-anchor="end">24.5%</text>
+  <text x="24" y="268" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">Shell</text>
   <rect x="135" y="257" width="520" height="12" rx="6" fill="#1E293B"/>
-  <rect x="135" y="257" width="24" height="12" rx="6" fill="url(#bg3)"/>
-  <text x="752" y="268" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" text-anchor="end">4.7%</text>
-  <text x="24" y="300" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">CSS</text>
+  <rect x="135" y="257" width="12" height="12" rx="6" fill="url(#bg3)"/>
+  <text x="752" y="268" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" text-anchor="end">0.6%</text>
+  <text x="24" y="300" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">JavaScript</text>
   <rect x="135" y="289" width="520" height="12" rx="6" fill="#1E293B"/>
   <rect x="135" y="289" width="12" height="12" rx="6" fill="url(#bg4)"/>
-  <text x="752" y="300" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" text-anchor="end">0.9%</text>
-  <text x="24" y="332" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">Shell</text>
+  <text x="752" y="300" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" text-anchor="end">0.2%</text>
+  <text x="24" y="332" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">SQL</text>
   <rect x="135" y="321" width="520" height="12" rx="6" fill="#1E293B"/>
   <rect x="135" y="321" width="12" height="12" rx="6" fill="url(#bg5)"/>
-  <text x="752" y="332" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" text-anchor="end">0.5%</text>
+  <text x="752" y="332" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" text-anchor="end">0.1%</text>
 </svg>

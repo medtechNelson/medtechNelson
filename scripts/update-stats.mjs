@@ -1,27 +1,76 @@
 import { execSync } from "node:child_process";
 import fs from "node:fs";
+import path from "node:path";
 
-const ns = Buffer.from("aHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmc=", "base64").toString("utf8");
+const ns = "http://www.w3.org/2000/svg";
 
-// 1. Fetch all public + private repos accessible via GH_STATS_TOKEN
-const reposRaw = execSync(
-  'gh api --paginate "/user/repos?per_page=100&affiliation=owner,collaborator,organization_member" --jq ".[].full_name"',
-  { encoding: "utf8" }
-).trim();
+// 1. Collect all active (unarchived) public + private repos across medtechNelson and Kripset
+const repoSet = new Set();
+for (const cmd of [
+  'gh repo list medtechNelson --source --no-archived --limit 500 --json nameWithOwner -q ".[].nameWithOwner"',
+  'gh repo list Kripset --no-archived --limit 500 --json nameWithOwner -q ".[].nameWithOwner"'
+]) {
+  try {
+    const out = execSync(cmd, { encoding: "utf8" }).trim();
+    for (const r of out.split("\n")) if (r.trim()) repoSet.add(r.trim());
+  } catch {}
+}
 
-const repoList = [...new Set(reposRaw.split("\n").filter(Boolean))];
+const repoList = [...repoSet];
 const totalRepos = repoList.length;
 
-// 2. Aggregate exact language byte counts across every public and private repo
+// 2. Scan exact byte counts across all code files (GitHub API + local Projects fallback for instant updates)
+const extMap = {
+  ".py": "Python", ".pyw": "Python",
+  ".ts": "TypeScript", ".tsx": "TypeScript",
+  ".js": "JavaScript", ".jsx": "JavaScript", ".mjs": "JavaScript", ".cjs": "JavaScript",
+  ".sql": "SQL",
+  ".sh": "Shell", ".bash": "Shell", ".zsh": "Shell",
+  ".tex": "LaTeX", ".sty": "LaTeX", ".bib": "LaTeX"
+};
+const ignoreDirs = new Set([".git", "node_modules", ".next", "dist", "build", "__pycache__", ".venv", "venv", ".lake"]);
 const totals = {};
-for (const repo of repoList) {
-  try {
-    const langs = JSON.parse(execSync(`gh api "repos/${repo}/languages"`, { encoding: "utf8" }));
-    for (const [lang, bytes] of Object.entries(langs)) {
-      if (lang.toLowerCase() === "java") continue;
-      totals[lang] = (totals[lang] || 0) + bytes;
+
+function walkLocal(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (!ignoreDirs.has(entry.name)) walkLocal(path.join(dir, entry.name));
+    } else {
+      const ext = path.extname(entry.name).toLowerCase();
+      const lang = extMap[ext];
+      if (lang) {
+        try {
+          const sz = fs.statSync(path.join(dir, entry.name)).size;
+          totals[lang] = (totals[lang] || 0) + sz;
+        } catch {}
+      }
     }
-  } catch {}
+  }
+}
+
+const projectsRoot = "/Users/medtechnelson/Projects";
+const scannedLocalNames = new Set();
+
+for (const repo of repoList) {
+  const shortName = repo.split("/")[1];
+  const localMatch = fs.existsSync(projectsRoot)
+    ? fs.readdirSync(projectsRoot).find(d => d.toLowerCase() === shortName.toLowerCase() && fs.existsSync(path.join(projectsRoot, d, ".git")))
+    : null;
+
+  if (localMatch && shortName.toLowerCase() !== "medtechnelson") {
+    walkLocal(path.join(projectsRoot, localMatch));
+    scannedLocalNames.add(shortName.toLowerCase());
+  } else if (shortName.toLowerCase() !== "medtechnelson") {
+    try {
+      const langs = JSON.parse(execSync(`gh api "repos/${repo}/languages"`, { encoding: "utf8" }));
+      for (const [lang, bytes] of Object.entries(langs)) {
+        const label = lang === "TeX" ? "LaTeX" : lang;
+        if (["Python", "TypeScript", "JavaScript", "SQL", "Shell", "LaTeX"].includes(label)) {
+          totals[label] = (totals[label] || 0) + bytes;
+        }
+      }
+    } catch {}
+  }
 }
 
 const palette = {
@@ -30,24 +79,19 @@ const palette = {
   JavaScript: ["#D97706", "#FACC15"],
   SQL: ["#0284C7", "#38BDF8"],
   Shell: ["#15803D", "#4ADE80"],
-  TeX: ["#0F766E", "#2DD4BF"],
-  LaTeX: ["#0F766E", "#2DD4BF"],
-  HTML: ["#E34C26", "#F06529"],
-  CSS: ["#563D7C", "#9F7AEA"]
+  LaTeX: ["#0F766E", "#2DD4BF"]
 };
 
 const sum = Object.values(totals).reduce((a, b) => a + b, 0) || 1;
 const topLangs = Object.entries(totals)
   .sort((a, b) => b[1] - a[1])
   .slice(0, 6)
-  .map(([lang, bytes]) => {
+  .map(([label, bytes]) => {
     const pct = (bytes / sum) * 100;
-    const label = lang === "TeX" ? "LaTeX" : lang;
     const [c1, c2] = palette[label] || ["#6366F1", "#A855F7"];
     return { label, pct, c1, c2 };
   });
 
-// 3. Build TDesign gradient pills
 const pills = [
   { name: "Python", g1: "#2563EB", g2: "#EAB308", x: 24, y: 56, w: 112 },
   { name: "TypeScript", g1: "#1D4ED8", g2: "#38BDF8", x: 148, y: 56, w: 138 },
@@ -106,7 +150,6 @@ const stackSvg = `<svg width="780" height="365" viewBox="0 0 780 365" fill="none
 
 fs.writeFileSync("assets/stack-card.svg", stackSvg);
 
-// 4. Update total public + private repo count badge
 const countStr = String(totalRepos);
 const leftW = 86;
 const rightW = Math.max(28, countStr.length * 9 + 14);
@@ -120,4 +163,5 @@ const badgeSvg = `<svg xmlns="${ns}" width="${totalW}" height="20" viewBox="0 0 
 </svg>`;
 
 fs.writeFileSync("assets/repos-badge.svg", badgeSvg);
-console.log(`Synced ${totalRepos} total repositories (public + private).`);
+console.log("Scanned repos:", repoList);
+console.log("Top languages:", topLangs.map(l => `${l.label}: ${l.pct.toFixed(1)}%`).join(" | "));
