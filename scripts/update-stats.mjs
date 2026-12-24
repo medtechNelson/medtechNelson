@@ -3,21 +3,29 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ns = "http://www.w3.org/2000/svg";
-
-// 1. Collect all 13 public + private repos across personal account and organizations
 const repoSet = new Set();
+
+function addFromCmd(cmd) {
+  try {
+    const out = execSync(cmd, { encoding: "utf8" }).trim();
+    for (const r of out.split("\n")) if (r.trim()) repoSet.add(r.trim());
+  } catch {}
+}
+
+// Fetch all personal + affiliated repos
+addFromCmd('gh api --paginate "/user/repos?per_page=100&type=all" --jq ".[].full_name"');
+
+// Also explicitly query every organization on your account
 try {
-  const out = execSync(
-    'gh api --paginate "/user/repos?per_page=100&affiliation=owner,collaborator,organization_member" --jq ".[].full_name"',
-    { encoding: "utf8" }
-  ).trim();
-  for (const r of out.split("\n")) if (r.trim()) repoSet.add(r.trim());
+  const orgs = execSync('gh api user/orgs --jq ".[].login"', { encoding: "utf8" }).trim().split("\n").filter(Boolean);
+  for (const org of orgs) {
+    addFromCmd(`gh api --paginate "/orgs/${org}/repos?per_page=100&type=all" --jq ".[].full_name"`);
+  }
 } catch {}
 
 const repoList = [...repoSet];
 const totalRepos = repoList.length;
 
-// 2. Scan exact byte counts across all code files (GitHub API + local Projects fallback for instant updates)
 const extMap = {
   ".py": "Python", ".pyw": "Python",
   ".ts": "TypeScript", ".tsx": "TypeScript",
@@ -47,18 +55,16 @@ function walkLocal(dir) {
 }
 
 const projectsRoot = "/Users/medtechnelson/Projects";
-const scannedLocalNames = new Set();
-
 for (const repo of repoList) {
   const shortName = repo.split("/")[1];
+  if (shortName.toLowerCase() === "medtechnelson") continue;
   const localMatch = fs.existsSync(projectsRoot)
     ? fs.readdirSync(projectsRoot).find(d => d.toLowerCase() === shortName.toLowerCase() && fs.existsSync(path.join(projectsRoot, d, ".git")))
     : null;
 
-  if (localMatch && shortName.toLowerCase() !== "medtechnelson") {
+  if (localMatch) {
     walkLocal(path.join(projectsRoot, localMatch));
-    scannedLocalNames.add(shortName.toLowerCase());
-  } else if (shortName.toLowerCase() !== "medtechnelson") {
+  } else {
     try {
       const langs = JSON.parse(execSync(`gh api "repos/${repo}/languages"`, { encoding: "utf8" }));
       for (const [lang, bytes] of Object.entries(langs)) {
@@ -161,5 +167,6 @@ const badgeSvg = `<svg xmlns="${ns}" width="${totalW}" height="20" viewBox="0 0 
 </svg>`;
 
 fs.writeFileSync("assets/repos-badge.svg", badgeSvg);
-console.log("Scanned repos:", repoList);
-console.log("Top languages:", topLangs.map(l => `${l.label}: ${l.pct.toFixed(1)}%`).join(" | "));
+console.log("Total count:", totalRepos);
+console.log("Repos found:", repoList);
+console.log("Languages:", topLangs.map(l => `${l.label}: ${l.pct.toFixed(1)}%`).join(" | "));
