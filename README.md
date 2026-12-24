@@ -32,7 +32,7 @@ Started with medical devices, CT, and MRI systems, moving into healthcare SaMD a
 
 ---
 
-### Research & Systems ([Kripset](https://github.com/Kripset/Kripset)))
+### Research & Systems ([Kripset](https://github.com/Kripset/Kripset))
 - **[RSR](https://github.com):** Mathematical foundation of Reference-State Recovery (RSR) and theoretical manuscripts for identifying altered dynamical systems.
 - **[RSR-Clinical-Baseline-Recovery](https://github.com):** Practical implementation of RSR frameworks for recovering unobserved, disease-free baselines in patient physiology.
 - **[ARVIV](https://github.com):** RSR-based evaluation framework for detecting and quantifying equipment drift and degradation in medical imaging and therapy hardware.
