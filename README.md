@@ -43,3 +43,7 @@ Started with medical devices, CT, and MRI systems, moving into healthcare SaMD a
 
 ### Connect & Cite
 Portfolio: [medtechnelson.vercel.app](https://medtechnelson.vercel.app) · ORCID: [0009-0001-3981-1308](https://orcid.org/0009-0001-3981-1308) · Zenodo: [Publications](https://zenodo.org) · LinkedIn: [in/medtechnelson](https://linkedin.com) · X: [@medtechNelson](https://x.com)
+
+## Publications
+
+- **Reference State Recovery: Identifying an Unobserved Counterfactual Equilibrium** (Version 2, 2026). Nelson Dorbo Igbiriki. *Zenodo*. [DOI: 10.5281/zenodo.25627839](https://doi.org/10.5281/zenodo.25627839) | [Code & Proofs](https://github.com/Kripset/Reference-State-Recovery-RSR)
