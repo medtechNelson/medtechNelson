@@ -12,10 +12,8 @@ function addFromCmd(cmd) {
   } catch {}
 }
 
-// Fetch all personal + affiliated repos
 addFromCmd('gh api --paginate "/user/repos?per_page=100&type=all" --jq ".[].full_name"');
 
-// Also explicitly query every organization on your account
 try {
   const orgs = execSync('gh api user/orgs --jq ".[].login"', { encoding: "utf8" }).trim().split("\n").filter(Boolean);
   for (const org of orgs) {
@@ -167,6 +165,6 @@ const badgeSvg = `<svg xmlns="${ns}" width="${totalW}" height="20" viewBox="0 0 
 </svg>`;
 
 fs.writeFileSync("assets/repos-badge.svg", badgeSvg);
-console.log("Total count:", totalRepos);
-console.log("Repos found:", repoList);
+console.log("Total repos found:", totalRepos);
+console.log("Repos:", repoList);
 console.log("Languages:", topLangs.map(l => `${l.label}: ${l.pct.toFixed(1)}%`).join(" | "));
