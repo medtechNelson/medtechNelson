@@ -70,7 +70,7 @@
   <rect x="1" y="1" width="778" height="363" rx="16" fill="url(#cardBg)" stroke="url(#borderGrad)" stroke-width="1.5"/>
   <text x="24" y="36" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="700">Languages, Agentic AI &amp; Repo Breakdown</text>
   <rect x="575" y="18" width="181" height="24" rx="12" fill="#312E81" stroke="#6366F1" stroke-width="1"/>
-  <text x="665.5" y="34" fill="#C7D2FE" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">10 REPOS · 1017 COMMITS</text>
+  <text x="665.5" y="34" fill="#C7D2FE" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">10 REPOS · 1018 COMMITS</text>
   <rect x="24" y="56" width="112" height="32" rx="8" fill="url(#pg0)"/>
   <text x="80" y="77" fill="#FFFFFF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle">Python</text>
   <rect x="148" y="56" width="138" height="32" rx="8" fill="url(#pg1)"/>
