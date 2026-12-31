@@ -5,24 +5,32 @@ import path from "node:path";
 const ns = "http://www.w3.org/2000/svg";
 const repoSet = new Set();
 
-function addFromCmd(cmd) {
+function addRepos(cmd) {
   try {
     const out = execSync(cmd, { encoding: "utf8" }).trim();
-    for (const r of out.split("\n")) if (r.trim()) repoSet.add(r.trim());
+    for (const line of out.split("\n")) {
+      const r = line.trim();
+      if (r && !r.endsWith("-old")) repoSet.add(r);
+    }
   } catch {}
 }
 
-addFromCmd('gh api --paginate "/user/repos?per_page=100&type=all" --jq ".[].full_name"');
-
-try {
-  const orgs = execSync('gh api user/orgs --jq ".[].login"', { encoding: "utf8" }).trim().split("\n").filter(Boolean);
-  for (const org of orgs) {
-    addFromCmd(`gh api --paginate "/orgs/${org}/repos?per_page=100&type=all" --jq ".[].full_name"`);
-  }
-} catch {}
+addRepos('gh api --paginate "/user/repos?per_page=100&type=all" --jq ".[] | select(.archived == false) | .full_name"');
+addRepos('gh api --paginate "/orgs/Kripset/repos?per_page=100&type=all" --jq ".[] | select(.archived == false) | .full_name"');
 
 const repoList = [...repoSet];
 const totalRepos = repoList.length;
+
+// Count total commits across active repositories
+let totalCommits = 0;
+for (const repo of repoList) {
+  try {
+    const hdrs = execSync(`gh api -i "repos/${repo}/commits?per_page=1"`, { encoding: "utf8" });
+    const m = hdrs.match(/page=(\d+)>; rel="last"/);
+    if (m) totalCommits += parseInt(m[1], 10);
+    else if (hdrs.includes("200 OK")) totalCommits += 1;
+  } catch {}
+}
 
 const extMap = {
   ".py": "Python", ".pyw": "Python",
@@ -40,12 +48,10 @@ function walkLocal(dir) {
     if (entry.isDirectory()) {
       if (!ignoreDirs.has(entry.name)) walkLocal(path.join(dir, entry.name));
     } else {
-      const ext = path.extname(entry.name).toLowerCase();
-      const lang = extMap[ext];
+      const lang = extMap[path.extname(entry.name).toLowerCase()];
       if (lang) {
         try {
-          const sz = fs.statSync(path.join(dir, entry.name)).size;
-          totals[lang] = (totals[lang] || 0) + sz;
+          totals[lang] = (totals[lang] || 0) + fs.statSync(path.join(dir, entry.name)).size;
         } catch {}
       }
     }
@@ -131,6 +137,10 @@ const barsSvg = topLangs.map((l, i) => {
   <text x="752" y="${rowY + 14}" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" text-anchor="end">${l.pct.toFixed(1)}%</text>`;
 }).join("");
 
+const pillLabel = `${totalRepos} REPOS · ${totalCommits} COMMITS`;
+const pillW = Math.max(145, pillLabel.length * 7 + 20);
+const pillX = 756 - pillW;
+
 const stackSvg = `<svg width="780" height="365" viewBox="0 0 780 365" fill="none" xmlns="${ns}">
   <defs>
     <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -146,8 +156,8 @@ const stackSvg = `<svg width="780" height="365" viewBox="0 0 780 365" fill="none
   </defs>
   <rect x="1" y="1" width="778" height="363" rx="16" fill="url(#cardBg)" stroke="url(#borderGrad)" stroke-width="1.5"/>
   <text x="24" y="36" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="700">Languages, Agentic AI &amp; Repo Breakdown</text>
-  <rect x="646" y="18" width="110" height="24" rx="12" fill="#312E81" stroke="#6366F1" stroke-width="1"/>
-  <text x="701" y="34" fill="#C7D2FE" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">${totalRepos} REPOS SYNCED</text>${pillSvg}${barsSvg}
+  <rect x="${pillX}" y="18" width="${pillW}" height="24" rx="12" fill="#312E81" stroke="#6366F1" stroke-width="1"/>
+  <text x="${pillX + pillW / 2}" y="34" fill="#C7D2FE" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">${pillLabel}</text>${pillSvg}${barsSvg}
 </svg>`;
 
 fs.writeFileSync("assets/stack-card.svg", stackSvg);
@@ -165,6 +175,6 @@ const badgeSvg = `<svg xmlns="${ns}" width="${totalW}" height="20" viewBox="0 0 
 </svg>`;
 
 fs.writeFileSync("assets/repos-badge.svg", badgeSvg);
-console.log("Total repos found:", totalRepos);
-console.log("Repos:", repoList);
+console.log(`✅ Active Repos: ${totalRepos} | Total Commits: ${totalCommits}`);
+console.log("Repositories:", repoList.join(", "));
 console.log("Languages:", topLangs.map(l => `${l.label}: ${l.pct.toFixed(1)}%`).join(" | "));
