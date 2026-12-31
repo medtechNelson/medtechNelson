@@ -15,8 +15,8 @@ function addRepos(cmd) {
   } catch {}
 }
 
-addRepos('gh api --paginate "/user/repos?per_page=100&type=all" --jq ".[] | select(.archived == false) | .full_name"');
-addRepos('gh api --paginate "/orgs/Kripset/repos?per_page=100&type=all" --jq ".[] | select(.archived == false) | .full_name"');
+addRepos('gh api --paginate "/user/repos?per_page=100&type=all" --jq ".[] | .full_name"');
+addRepos('gh api --paginate "/orgs/Kripset/repos?per_page=100&type=all" --jq ".[] | .full_name"');
 
 const repoList = [...repoSet];
 const totalRepos = repoList.length;
