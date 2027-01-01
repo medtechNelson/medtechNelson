@@ -33,10 +33,12 @@ for (const repo of repoList) {
 
 const extMap = {
   ".py": "Python", ".pyw": "Python",
-  ".ts": "TypeScript", ".tsx": "TypeScript",
   ".rs": "Rust",
+  ".ts": "TypeScript", ".tsx": "TypeScript",
   ".js": "JavaScript", ".jsx": "JavaScript", ".mjs": "JavaScript", ".cjs": "JavaScript",
-  ".sql": "SQL",
+  ".sql": "PLpgSQL/SQL", ".pgsql": "PLpgSQL/SQL",
+  ".mmd": "Mermaid", ".mermaid": "Mermaid",
+  ".asl": "ASL",
   ".sh": "Shell", ".bash": "Shell", ".zsh": "Shell",
   ".tex": "LaTeX", ".sty": "LaTeX", ".bib": "LaTeX"
 };
@@ -72,8 +74,9 @@ for (const repo of repoList) {
     try {
       const langs = JSON.parse(execSync(`gh api "repos/${repo}/languages"`, { encoding: "utf8" }));
       for (const [lang, bytes] of Object.entries(langs)) {
-        const label = lang === "TeX" ? "LaTeX" : lang;
-        if (["Python", "TypeScript", "Rust", "JavaScript", "SQL", "Shell", "LaTeX"].includes(label)) {
+        let label = lang === "TeX" ? "LaTeX" : lang;
+        if (label === "PLpgSQL" || label === "SQL") label = "PLpgSQL/SQL";
+        if (["Python", "Rust", "TypeScript", "JavaScript", "PLpgSQL/SQL", "Mermaid", "ASL", "Shell", "LaTeX"].includes(label)) {
           totals[label] = (totals[label] || 0) + bytes;
         }
       }
@@ -83,10 +86,12 @@ for (const repo of repoList) {
 
 const palette = {
   Python: ["#3776AB", "#FFD43B"],
-  TypeScript: ["#3178C6", "#5FA8FF"],
   Rust: ["#C2410C", "#FB923C"],
+  TypeScript: ["#3178C6", "#5FA8FF"],
   JavaScript: ["#D97706", "#FACC15"],
-  SQL: ["#0284C7", "#38BDF8"],
+  "PLpgSQL/SQL": ["#0284C7", "#38BDF8"],
+  Mermaid: ["#DB2777", "#F472B6"],
+  ASL: ["#7C3AED", "#C084FC"],
   Shell: ["#15803D", "#4ADE80"],
   LaTeX: ["#0F766E", "#2DD4BF"]
 };
@@ -102,15 +107,17 @@ const topLangs = Object.entries(totals)
   });
 
 const pills = [
-  { name: "Python", g1: "#2563EB", g2: "#EAB308", x: 24, y: 56, w: 96 },
-  { name: "TypeScript", g1: "#1D4ED8", g2: "#38BDF8", x: 130, y: 56, w: 120 },
-  { name: "Rust", g1: "#C2410C", g2: "#FB923C", x: 260, y: 56, w: 82 },
-  { name: "JavaScript", g1: "#D97706", g2: "#FACC15", x: 352, y: 56, w: 118 },
-  { name: "SQL", g1: "#0284C7", g2: "#22D3EE", x: 480, y: 56, w: 80 },
-  { name: "Shell", g1: "#15803D", g2: "#4ADE80", x: 570, y: 56, w: 86 },
-  { name: "LaTeX", g1: "#0F766E", g2: "#2DD4BF", x: 666, y: 56, w: 90 },
-  { name: "Node.js", g1: "#166534", g2: "#34D399", x: 24, y: 98, w: 120 },
-  { name: "Agentic AI & Workflows", g1: "#6D28D9", g2: "#EC4899", x: 156, y: 98, w: 236 }
+  { name: "Python", g1: "#2563EB", g2: "#EAB308", x: 24, y: 56, w: 94 },
+  { name: "Rust", g1: "#C2410C", g2: "#FB923C", x: 128, y: 56, w: 78 },
+  { name: "TypeScript", g1: "#1D4ED8", g2: "#38BDF8", x: 216, y: 56, w: 118 },
+  { name: "PLpgSQL/SQL", g1: "#0284C7", g2: "#22D3EE", x: 344, y: 56, w: 128 },
+  { name: "Mermaid", g1: "#DB2777", g2: "#F472B6", x: 482, y: 56, w: 96 },
+  { name: "ASL", g1: "#7C3AED", g2: "#C084FC", x: 588, y: 56, w: 72 },
+  { name: "LaTeX", g1: "#0F766E", g2: "#2DD4BF", x: 670, y: 56, w: 86 },
+  { name: "JavaScript", g1: "#D97706", g2: "#FACC15", x: 24, y: 98, w: 112 },
+  { name: "Shell", g1: "#15803D", g2: "#4ADE80", x: 146, y: 98, w: 80 },
+  { name: "Node.js", g1: "#166534", g2: "#34D399", x: 236, y: 98, w: 98 },
+  { name: "Agentic AI & Workflows", g1: "#6D28D9", g2: "#EC4899", x: 344, y: 98, w: 224 }
 ];
 
 const pillDefs = pills.map((p, i) => `
@@ -131,11 +138,11 @@ const barDefs = topLangs.map((l, i) => `
 
 const barsSvg = topLangs.map((l, i) => {
   const rowY = 158 + i * 32;
-  const barW = Math.max(12, Math.round((l.pct / 100) * 520));
+  const barW = Math.max(12, Math.round((l.pct / 100) * 510));
   return `
   <text x="24" y="${rowY + 14}" fill="#E2E8F0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">${l.label}</text>
-  <rect x="135" y="${rowY + 3}" width="520" height="12" rx="6" fill="#1E293B"/>
-  <rect x="135" y="${rowY + 3}" width="${barW}" height="12" rx="6" fill="url(#bg${i})"/>
+  <rect x="145" y="${rowY + 3}" width="510" height="12" rx="6" fill="#1E293B"/>
+  <rect x="145" y="${rowY + 3}" width="${barW}" height="12" rx="6" fill="url(#bg${i})"/>
   <text x="752" y="${rowY + 14}" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" text-anchor="end">${l.pct.toFixed(1)}%</text>`;
 }).join("");
 
