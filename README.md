@@ -27,7 +27,7 @@ Started with medical devices, CT, and MRI systems, moving into healthcare SaMD a
 
 <img src="assets/stack-card.svg?v=1798825474" alt="Languages, Agentic AI and Repository Breakdown" width="82%">
 
-- **Core Languages:** Python · TypeScript · JavaScript · SQL · Shell · LaTeX
+- **Core Languages:** Python · Rust · TypeScript · JavaScript · PLpgSQL/SQL · Mermaid · ASL · Shell · LaTeX
 - **Runtimes & Systems:** Node.js · Agentic AI & Workflows (multi-agent orchestration, tool-use execution & clinical verification)
 
 ---
