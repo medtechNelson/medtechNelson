@@ -15,13 +15,12 @@ function addRepos(cmd) {
   } catch {}
 }
 
-addRepos('gh api --paginate "/user/repos?per_page=100&type=all" --jq ".[] | .full_name"');
-addRepos('gh api --paginate "/orgs/Kripset/repos?per_page=100&type=all" --jq ".[] | .full_name"');
+addRepos('gh api --paginate "/user/repos?per_page=100&type=all" --jq ".[] | select(.archived == false) | .full_name"');
+addRepos('gh api --paginate "/orgs/Kripset/repos?per_page=100&type=all" --jq ".[] | select(.archived == false) | .full_name"');
 
 const repoList = [...repoSet];
 const totalRepos = repoList.length;
 
-// Count total commits across active repositories
 let totalCommits = 0;
 for (const repo of repoList) {
   try {
@@ -35,12 +34,13 @@ for (const repo of repoList) {
 const extMap = {
   ".py": "Python", ".pyw": "Python",
   ".ts": "TypeScript", ".tsx": "TypeScript",
+  ".rs": "Rust",
   ".js": "JavaScript", ".jsx": "JavaScript", ".mjs": "JavaScript", ".cjs": "JavaScript",
   ".sql": "SQL",
   ".sh": "Shell", ".bash": "Shell", ".zsh": "Shell",
   ".tex": "LaTeX", ".sty": "LaTeX", ".bib": "LaTeX"
 };
-const ignoreDirs = new Set([".git", "node_modules", ".next", "dist", "build", "__pycache__", ".venv", "venv", ".lake"]);
+const ignoreDirs = new Set([".git", "node_modules", ".next", "dist", "build", "__pycache__", ".venv", "venv", ".lake", "target"]);
 const totals = {};
 
 function walkLocal(dir) {
@@ -73,7 +73,7 @@ for (const repo of repoList) {
       const langs = JSON.parse(execSync(`gh api "repos/${repo}/languages"`, { encoding: "utf8" }));
       for (const [lang, bytes] of Object.entries(langs)) {
         const label = lang === "TeX" ? "LaTeX" : lang;
-        if (["Python", "TypeScript", "JavaScript", "SQL", "Shell", "LaTeX"].includes(label)) {
+        if (["Python", "TypeScript", "Rust", "JavaScript", "SQL", "Shell", "LaTeX"].includes(label)) {
           totals[label] = (totals[label] || 0) + bytes;
         }
       }
@@ -84,6 +84,7 @@ for (const repo of repoList) {
 const palette = {
   Python: ["#3776AB", "#FFD43B"],
   TypeScript: ["#3178C6", "#5FA8FF"],
+  Rust: ["#C2410C", "#FB923C"],
   JavaScript: ["#D97706", "#FACC15"],
   SQL: ["#0284C7", "#38BDF8"],
   Shell: ["#15803D", "#4ADE80"],
@@ -93,7 +94,7 @@ const palette = {
 const sum = Object.values(totals).reduce((a, b) => a + b, 0) || 1;
 const topLangs = Object.entries(totals)
   .sort((a, b) => b[1] - a[1])
-  .slice(0, 6)
+  .slice(0, 7)
   .map(([label, bytes]) => {
     const pct = (bytes / sum) * 100;
     const [c1, c2] = palette[label] || ["#6366F1", "#A855F7"];
@@ -101,12 +102,13 @@ const topLangs = Object.entries(totals)
   });
 
 const pills = [
-  { name: "Python", g1: "#2563EB", g2: "#EAB308", x: 24, y: 56, w: 112 },
-  { name: "TypeScript", g1: "#1D4ED8", g2: "#38BDF8", x: 148, y: 56, w: 138 },
-  { name: "JavaScript", g1: "#D97706", g2: "#FACC15", x: 298, y: 56, w: 136 },
-  { name: "SQL", g1: "#0284C7", g2: "#22D3EE", x: 446, y: 56, w: 94 },
-  { name: "Shell", g1: "#15803D", g2: "#4ADE80", x: 552, y: 56, w: 98 },
-  { name: "LaTeX", g1: "#0F766E", g2: "#2DD4BF", x: 662, y: 56, w: 94 },
+  { name: "Python", g1: "#2563EB", g2: "#EAB308", x: 24, y: 56, w: 96 },
+  { name: "TypeScript", g1: "#1D4ED8", g2: "#38BDF8", x: 130, y: 56, w: 120 },
+  { name: "Rust", g1: "#C2410C", g2: "#FB923C", x: 260, y: 56, w: 82 },
+  { name: "JavaScript", g1: "#D97706", g2: "#FACC15", x: 352, y: 56, w: 118 },
+  { name: "SQL", g1: "#0284C7", g2: "#22D3EE", x: 480, y: 56, w: 80 },
+  { name: "Shell", g1: "#15803D", g2: "#4ADE80", x: 570, y: 56, w: 86 },
+  { name: "LaTeX", g1: "#0F766E", g2: "#2DD4BF", x: 666, y: 56, w: 90 },
   { name: "Node.js", g1: "#166534", g2: "#34D399", x: 24, y: 98, w: 120 },
   { name: "Agentic AI & Workflows", g1: "#6D28D9", g2: "#EC4899", x: 156, y: 98, w: 236 }
 ];
@@ -137,11 +139,12 @@ const barsSvg = topLangs.map((l, i) => {
   <text x="752" y="${rowY + 14}" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="600" text-anchor="end">${l.pct.toFixed(1)}%</text>`;
 }).join("");
 
+const cardH = 168 + topLangs.length * 32;
 const pillLabel = `${totalRepos} REPOS · ${totalCommits} COMMITS`;
 const pillW = Math.max(145, pillLabel.length * 7 + 20);
 const pillX = 756 - pillW;
 
-const stackSvg = `<svg width="780" height="365" viewBox="0 0 780 365" fill="none" xmlns="${ns}">
+const stackSvg = `<svg width="780" height="${cardH}" viewBox="0 0 780 ${cardH}" fill="none" xmlns="${ns}">
   <defs>
     <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0F172A"/>
@@ -154,7 +157,7 @@ const stackSvg = `<svg width="780" height="365" viewBox="0 0 780 365" fill="none
       <stop offset="100%" stop-color="#EC4899" stop-opacity="0.55"/>
     </linearGradient>${pillDefs}${barDefs}
   </defs>
-  <rect x="1" y="1" width="778" height="363" rx="16" fill="url(#cardBg)" stroke="url(#borderGrad)" stroke-width="1.5"/>
+  <rect x="1" y="1" width="778" height="${cardH - 2}" rx="16" fill="url(#cardBg)" stroke="url(#borderGrad)" stroke-width="1.5"/>
   <text x="24" y="36" fill="#F8FAFC" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="700">Languages, Agentic AI &amp; Repo Breakdown</text>
   <rect x="${pillX}" y="18" width="${pillW}" height="24" rx="12" fill="#312E81" stroke="#6366F1" stroke-width="1"/>
   <text x="${pillX + pillW / 2}" y="34" fill="#C7D2FE" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle">${pillLabel}</text>${pillSvg}${barsSvg}
@@ -176,5 +179,4 @@ const badgeSvg = `<svg xmlns="${ns}" width="${totalW}" height="20" viewBox="0 0 
 
 fs.writeFileSync("assets/repos-badge.svg", badgeSvg);
 console.log(`✅ Active Repos: ${totalRepos} | Total Commits: ${totalCommits}`);
-console.log("Repositories:", repoList.join(", "));
 console.log("Languages:", topLangs.map(l => `${l.label}: ${l.pct.toFixed(1)}%`).join(" | "));
